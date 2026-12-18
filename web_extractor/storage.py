@@ -26,11 +26,15 @@ class LocalStorage:
         return target
 
     def save_records(self, root: str, source: str, records: Any, fmt: str) -> Path:
+        print("save_records start")
+        folder = self.directory(root, source)
+        print("folder folder 1")
+        print(folder)
         if fmt == "json":
             return self.save_bytes(root, source, json.dumps(records, ensure_ascii=False, indent=2, default=str).encode(), "json")
         frame = pd.json_normalize(records if isinstance(records, list) else [records])
         folder = self.directory(root, source)
-        print("folder folder")
+        print("folder folder 2")
         print(folder)
         print("target target")
         target = folder / f"{datetime.now(timezone.utc):%H%M%S}_{uuid4().hex[:8]}.{fmt}"
