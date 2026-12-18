@@ -1,0 +1,39 @@
+{
+  "run_id": "1e96dcd84215460cbbf31774bde2f4fa",
+  "started_at": "2026-12-18T03:03:01.453184+00:00",
+  "finished_at": "2026-12-18T03:03:04.430843+00:00",
+  "results": [
+    {
+      "source": "patient_quebec",
+      "type": "api",
+      "status": "success",
+      "path": "data\\patient_quebec\\2026-12-18\\030301_4ec31000.json",
+      "count": 1,
+      "metadata": {
+        "pages": 1
+      }
+    },
+    {
+      "source": "donnees_quebec",
+      "type": "csv",
+      "status": "success",
+      "path": "data\\donnees_quebec\\2026-12-18\\030303_41212ae9.csv",
+      "count": 17135,
+      "metadata": {
+        "unit": "bytes"
+      }
+    },
+    {
+      "source": "index_sante",
+      "type": "scraper",
+      "status": "success",
+      "path": "data\\index_sante\\2026-12-18\\030304_227b6d6e.json",
+      "count": 106,
+      "metadata": {
+        "selector": "div[id=\"fiche-content\"] > h2"
+      }
+    }
+  ],
+  "success": 3,
+  "failed": 0
+}
