@@ -30,6 +30,9 @@ class LocalStorage:
             return self.save_bytes(root, source, json.dumps(records, ensure_ascii=False, indent=2, default=str).encode(), "json")
         frame = pd.json_normalize(records if isinstance(records, list) else [records])
         folder = self.directory(root, source)
+        print("folder folder")
+        print(folder)
+        print("target target")
         target = folder / f"{datetime.now(timezone.utc):%H%M%S}_{uuid4().hex[:8]}.{fmt}"
         temp = target.with_name(target.name + ".part")
         try:
