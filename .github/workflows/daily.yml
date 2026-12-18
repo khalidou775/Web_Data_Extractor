@@ -19,3 +19,15 @@ jobs:
       - run: pip install -r requirements.txt
 
       - run: python main.py
+      # 4. Enregistrer les fichiers dans GitHub
+      - name: Commit and push files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                 
+          git add data/
+                 
+          if ! git diff --cached --quiet; then
+            git commit -m "Ajout automatique des fichiers"
+              git push
+            fi
