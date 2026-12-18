@@ -37,5 +37,7 @@ class LocalStorage:
             elif fmt == "parquet": frame.to_parquet(temp, index=False)
             else: raise ValueError(f"Format inconnu: {fmt}")
             os.replace(temp, target)
+        except Exception as inst:
+            print(inst)
         finally: temp.unlink(missing_ok=True)
         return target
