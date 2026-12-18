@@ -1,0 +1,24 @@
+name: index_sante
+type: scraper
+url: https://www.indexsante.ca/urgences/
+enabled: true
+timeout: 30
+retries: 3
+output_dir: data
+output_format: json
+options:
+  item_selector: 'div[id="fiche-content"] > h2'
+  group_siblings: true
+  row_selector: "table tr"
+  skip_rows: 1              # optionnel : ignore l'en-tête de chaque tableau
+  require_rows: true
+  fields:
+    region: {selector: "h2", scope: group}
+    installation: "td:nth-of-type(1)"
+    total_personnes_urgence: "td:nth-of-type(2)"
+    personnes_attendent_médecin: "td:nth-of-type(3)"
+    civieres_fonctionnelles: "td:nth-of-type(4)"
+    Civieres_occupees: "td:nth-of-type(5)"
+    taux_occupation_civières: "td:nth-of-type(6)"
+    patients_sur_civiere_depuis_plus24h: "td:nth-of-type(7)"
+    patients_sur_civière_depuis_plus48h: "td:nth-of-type(8)"

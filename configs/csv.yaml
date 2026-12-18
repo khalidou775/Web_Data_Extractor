@@ -1,0 +1,12 @@
+name: donnees_quebec
+type: csv
+url: https://www.donneesquebec.ca/recherche/dataset/fichier-horaire-des-donnees-de-la-situation-a-l-urgence/resource/a9272cc9-8234-40d1-9806-9f6b4c75c20d
+enabled: true
+timeout: 40
+retries: 3
+output_dir: data
+output_format: csv
+options:
+  download_selector: 'a[href$=".csv"]'
+  validate_csv: false
+  encoding: utf-8-sig

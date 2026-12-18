@@ -1,0 +1,14 @@
+name: patient_quebec
+type: api
+url: https://patient.quebec/api/public/v1/urgences
+enabled: true
+timeout: 30
+retries: 3
+output_dir: data
+output_format: json
+headers:
+  Accept: application/json
+params: {}
+auth: {type: none}
+options:
+  pagination: {mode: none, max_pages: 1}
