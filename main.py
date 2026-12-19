@@ -9,5 +9,5 @@ from web_extractor.orchestrator import Orchestrator
 #print(result.path, result.count)
 report = Orchestrator(load_configs('configs')).run(parallel=False)
 print(report['run_id'])
-
+print('End')
 
