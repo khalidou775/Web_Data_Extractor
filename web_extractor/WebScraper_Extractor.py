@@ -39,7 +39,6 @@ class WebScraper(BaseExtractor):
                     row[name] = (node.get(spec["attribute"]) if spec.get("attribute") else node.get_text(" ", strip=True)) if node else None
                 rows.append(row)
         if not rows and opts.get("require_rows", True): raise ExtractionError(f"Aucune donnée trouvée: {cfg.name}")
-        print("self.storage.save_records")
         path = self.storage.save_records(cfg.output_dir, cfg.name, rows, cfg.output_format)
         return ExtractionResult(cfg.name, cfg.type, str(path), len(rows), {"selector": opts.get("item_selector", "body")})
 
