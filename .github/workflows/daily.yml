@@ -2,8 +2,13 @@ name: Exécution quotidienne
 
 on:
   schedule:
-    - cron: "0 18 * * *"   # tous les jours à 05:00 UTC
+    - cron: "*/59 * * * *"   # tous les jours à 05:00 UTC
   workflow_dispatch:       # permet aussi de le lancer manuellement
+    inputs:
+      message:
+        description: "Paramètre optionnel"
+        required: false
+        default: "ok"
 permissions:
   contents: write
 
